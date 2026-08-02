@@ -119,6 +119,29 @@
                 "@com.sap.vocabularies.UI.v1.LineItem": {
                   "tableSettings": {
                     "type": "ResponsiveTable"
+                  },
+                  "actions": {
+                    "BooksList": {
+                      "press": "fioriapp.ext.controller.BooksList.Create",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Create"
+                    }
+                  },
+                  "columns": {
+                    "CustomLanguageFlow": {
+                      "header": "Available Languages",
+                      "template": "fioriapp.ext.fragment.LanguageFlow",
+                      "availability": "Default",
+                      "properties": [
+                        "lang"
+                      ],
+                      "position": {
+                        "placement": "After",
+                        "anchor": "DataField::title"
+                      }
+                    }
                   }
                 }
               }
@@ -139,9 +162,23 @@
                     "route": "LanguageObjectPage"
                   }
                 }
+              },
+            
+            "content": {
+              "body": {
+                "sections": {
+                  "ProcessFlowSection": {
+                    "id": "ProcessFlowSection",
+                    "title": "Process Flow",
+                    "template": "fioriapp.ext.fragment.ProcessFlow",
+                    "position": {
+                      "placement": "End"
+                    }
+                  }
+                }
               }
             }
-          }
+          }}
         },
         "LanguageObjectPage": {
           "type": "Component",

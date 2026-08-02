@@ -1,0 +1,90 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:suite="sap.suite.ui.commons">
+
+    <VBox id="bookIncidentProcessFlowContainer">
+        <!-- ProcessFlow Control matching the provided image -->
+        <suite:ProcessFlow
+            id="bookIncidentProcessFlow"
+            scrollable="false"
+            foldedCorners="true">
+            
+            <suite:lanes>
+                <!-- Lane 0: New Incident -->
+                <suite:ProcessFlowLaneHeader 
+                    id="laneHeader0" 
+                    laneId="lane0" 
+                    iconSrc="sap-icon://request" 
+                    text="New Incident" 
+                    position="0" />
+                    
+                <!-- Lane 1: In Process -->
+                <suite:ProcessFlowLaneHeader 
+                    id="laneHeader1" 
+                    laneId="lane1" 
+                    iconSrc="sap-icon://history" 
+                    text="In Process" 
+                    position="1" />
+                    
+                <!-- Lane 2: Resolution -->
+                <suite:ProcessFlowLaneHeader 
+                    id="laneHeader2" 
+                    laneId="lane2" 
+                    iconSrc="sap-icon://warning" 
+                    text="Resolution" 
+                    position="2" />
+                    
+                <!-- Lane 3: Completed -->
+                <suite:ProcessFlowLaneHeader 
+                    id="laneHeader3" 
+                    laneId="lane3" 
+                    iconSrc="sap-icon://accept" 
+                    text="Completed" 
+                    position="3" />
+            </suite:lanes>
+            
+            <suite:nodes>
+                <!-- Node 1: Maps to Lane 0, points to Node 2 -->
+                <suite:ProcessFlowNode 
+                    id="bookIncidentNode1" 
+                    laneId="lane0" 
+                    nodeId="node1" 
+                    title="New Incident" 
+                    children="node2" 
+                    state="Positive" 
+                    texts="Success" />
+                    
+                <!-- Node 2: Maps to Lane 1, points to Node 3 -->
+                <suite:ProcessFlowNode 
+                    id="bookIncidentNode2" 
+                    laneId="lane1" 
+                    nodeId="node2" 
+                    title="Support Person Assigned" 
+                    children="node3" 
+                    state="Positive" 
+                    texts="Success" />
+                    
+                <!-- Node 3: Maps to Lane 2, points to Node 4 -->
+                <suite:ProcessFlowNode 
+                    id="bookIncidentNode3" 
+                    laneId="lane2" 
+                    nodeId="node3" 
+                    title="Solution Proposed" 
+                    children="node4" 
+                    state="Positive" 
+                    texts="Success" />
+                    
+                <!-- Node 4: Maps to Lane 3, end of flow -->
+                <suite:ProcessFlowNode 
+                    id="bookIncidentNode4" 
+                    laneId="lane3" 
+                    nodeId="node4" 
+                    title="Incident Completed" 
+                    state="Positive" 
+                    texts="Success" />
+            </suite:nodes>
+            
+        </suite:ProcessFlow>
+    </VBox>
+</core:FragmentDefinition>

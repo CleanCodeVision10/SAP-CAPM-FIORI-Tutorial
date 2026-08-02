@@ -1,4 +1,6 @@
 using CatalogService as service from '../../srv/cat-service';
+using from './annotations';
+
 
 annotate service.Language with @(UI: {
     LineItem        : [{
@@ -26,3 +28,28 @@ annotate service.Language with @(UI: {
         }
     }
 });
+annotate service.Books with @(
+    UI.DataPoint #price : {
+        Value : price,
+        Visualization : #Progress,
+        TargetValue : 100,
+    },
+    UI.LineItem : [
+        {
+            $Type : 'UI.DataField',
+            Label : 'Title',
+            Value : title,
+        },
+        {
+            $Type : 'UI.DataField',
+            Label : 'Author',
+            Value : author,
+        },
+        {
+            $Type : 'UI.DataField',
+            Label : 'Price',
+            Value : price,
+        },
+    ],
+);
+
