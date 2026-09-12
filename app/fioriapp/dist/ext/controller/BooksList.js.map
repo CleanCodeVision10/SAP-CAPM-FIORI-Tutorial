@@ -1,0 +1,1 @@
+{"version":3,"file":"BooksList.js","names":["sap","ui","define","MessageToast","Create","oContext","aSelectedContexts","show"],"sources":["BooksList-dbg.js"],"mappings":"AAAAA,IAAIC,GAAGC,OAAO,CACV,sBACD,SAASC,GACR,aAEA,MAAO,CAOHC,OAAQ,SAASC,EAAUC,GACvBH,EAAaI,KAAK,+DACtB,EAER","ignoreList":[]}

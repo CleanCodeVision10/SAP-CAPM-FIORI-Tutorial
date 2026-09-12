@@ -11,7 +11,7 @@ sap.ui.define([
          * @param aSelectedContexts the selected contexts of the table rows.
          */
         Create: function(oContext, aSelectedContexts) {
-            MessageToast.show("Custom handler invoked. This is custom Action Message!!!!!!1");
+            MessageToast.show("Custom handler invoked. This is custom Action Message!!!!!!");
         }
     };
 });

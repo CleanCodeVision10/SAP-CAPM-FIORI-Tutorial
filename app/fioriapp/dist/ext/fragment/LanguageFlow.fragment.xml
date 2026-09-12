@@ -1,0 +1,20 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:suite="sap.suite.ui.commons">
+    
+    <!-- 1. Corrected namespace prefix usage -->
+    <!-- 2. Added stable 'id' to the MicroProcessFlow -->
+    <suite:MicroProcessFlow 
+        id="bookLanguageMicroProcessFlow"
+        content="{path: 'lang', templateShareable: true}">
+        <suite:content>
+            <!-- 3. Added stable 'id' to the MicroProcessFlowItem -->
+            <suite:MicroProcessFlowItem
+                id="bookLanguageMicroProcessFlowItem"
+                title="{lang}" 
+                state="Success" />
+        </suite:content>
+    </suite:MicroProcessFlow>
+    
+</core:FragmentDefinition>

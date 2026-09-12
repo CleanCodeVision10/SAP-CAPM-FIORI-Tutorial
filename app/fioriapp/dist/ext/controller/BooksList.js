@@ -1,0 +1,2 @@
+sap.ui.define(["sap/m/MessageToast"],function(s){"use strict";return{Create:function(e,t){s.show("Custom handler invoked. This is custom Action Message!!!!!!1")}}});
+//# sourceMappingURL=BooksList.js.map

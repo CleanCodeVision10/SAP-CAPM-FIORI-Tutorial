@@ -1,11 +1,14 @@
 {
   "_version": "1.86.0",
+  "sap.cloud": {
+    "service": "book"
+  },
   "sap.app": {
     "id": "fioriapp",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
-      "version": "0.0.1"
+      "version": "0.0.2"
     },
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
@@ -163,22 +166,22 @@
                   }
                 }
               },
-            
-            "content": {
-              "body": {
-                "sections": {
-                  "ProcessFlowSection": {
-                    "id": "ProcessFlowSection",
-                    "title": "Process Flow",
-                    "template": "fioriapp.ext.fragment.ProcessFlow",
-                    "position": {
-                      "placement": "End"
+              "content": {
+                "body": {
+                  "sections": {
+                    "ProcessFlowSection": {
+                      "id": "ProcessFlowSection",
+                      "title": "Process Flow",
+                      "template": "fioriapp.ext.fragment.ProcessFlow",
+                      "position": {
+                        "placement": "End"
+                      }
                     }
                   }
                 }
               }
             }
-          }}
+          }
         },
         "LanguageObjectPage": {
           "type": "Component",

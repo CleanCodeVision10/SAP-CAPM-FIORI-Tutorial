@@ -1,5 +1,8 @@
 {
 	"_version": "1.86.0",
+	"sap.cloud": {
+		"service": "book"
+	},
 	"sap.app": {
 		"id": "fioriapp",
 		"type": "application",
@@ -10,7 +13,7 @@
 			]
 		},
 		"applicationVersion": {
-			"version": "0.0.1"
+			"version": "0.0.2"
 		},
 		"title": "{{appTitle}}",
 		"description": "{{appDescription}}",
@@ -132,6 +135,29 @@
 								"@com.sap.vocabularies.UI.v1.LineItem": {
 									"tableSettings": {
 										"type": "ResponsiveTable"
+									},
+									"actions": {
+										"BooksList": {
+											"press": "fioriapp.ext.controller.BooksList.Create",
+											"visible": true,
+											"enabled": true,
+											"requiresSelection": false,
+											"text": "Create"
+										}
+									},
+									"columns": {
+										"CustomLanguageFlow": {
+											"header": "Available Languages",
+											"template": "fioriapp.ext.fragment.LanguageFlow",
+											"availability": "Default",
+											"properties": [
+												"lang"
+											],
+											"position": {
+												"placement": "After",
+												"anchor": "DataField::title"
+											}
+										}
 									}
 								}
 							}
@@ -150,6 +176,20 @@
 								"lang": {
 									"detail": {
 										"route": "LanguageObjectPage"
+									}
+								}
+							},
+							"content": {
+								"body": {
+									"sections": {
+										"ProcessFlowSection": {
+											"id": "ProcessFlowSection",
+											"title": "Process Flow",
+											"template": "fioriapp.ext.fragment.ProcessFlow",
+											"position": {
+												"placement": "End"
+											}
+										}
 									}
 								}
 							}

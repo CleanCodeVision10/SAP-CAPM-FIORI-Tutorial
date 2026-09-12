@@ -1,5 +1,26 @@
 {
-  "scopes": [],
-  "attributes": [],
-  "role-templates": []
+  "xsappname": "my-bookshop-app",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin Access"
+    },
+    {
+      "name": "$XSAPPNAME.Viewer",
+      "description": "Read Only Access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "AdminRole",
+      "description": "Administrator Role",
+      "scope-references": ["$XSAPPNAME.Admin"]
+    },
+    {
+      "name": "ViewerRole",
+      "description": "Viewer Role",
+      "scope-references": ["$XSAPPNAME.Viewer"]
+    }
+  ]
 }

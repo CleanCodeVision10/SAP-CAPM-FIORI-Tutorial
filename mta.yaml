@@ -1,103 +1,199 @@
 _schema-version: 3.3.0
+
 ID: Book
 description: A simple CAP project.
-version: 1.0.0
+version: 1.0.4
+
 modules:
-- name: Book-srv
-  type: nodejs
-  path: gen/srv
-  requires:
-  - name: Book-auth
-  - name: Book-dbb
-  provides:
-  - name: srv-api
-    properties:
-      srv-url: ${default-url}
-  parameters:
-    buildpack: nodejs_buildpack
-    instances: 1
-  build-parameters:
-    builder: npm-ci
-- name: Book-dbb-deployer
-  type: hdb
-  path: gen/db
-  requires:
-  - name: Book-dbb
-  parameters:
-    buildpack: nodejs_buildpack
-- name: Book-app-content
-  type: com.sap.application.content
-  path: .
-  requires:
-  - name: Book-repo-host
-    parameters:
-      content-target: true
-  build-parameters:
-    build-result: resources
+
+  # CAP Node.js service
+  - name: Book-srv
+    type: nodejs
+    path: gen/srv
+
     requires:
-    - artifacts:
-      - fioriapp.zip
-      name: fioriapp
-      target-path: resources/
-- name: fioriapp
-  type: html5
-  path: app/fioriapp
-  build-parameters:
-    build-result: dist
-    builder: custom
-    commands:
-    - npm install
-    - npm run build:cf
-    supported-platforms: []
-resources:
-- name: Book-auth
-  type: org.cloudfoundry.managed-service
-  parameters:
-    config:
-      oauth2-configuration:
-        credential-types:
-        - binding-secret
-        - x509
-      tenant-mode: dedicated
-      xsappname: Book-${org}-${space}
-    path: ./xs-security.json
-    service: xsuaa
-    service-plan: application
-- name: Book-dbb
-  type: com.sap.xs.hdi-container
-  parameters:
-    service: hana
-    service-plan: hdi-shared
-- name: Book-repo-host
-  type: org.cloudfoundry.managed-service
-  parameters:
-    service: html5-apps-repo
-    service-name: Book-html5-service
-    service-plan: app-host
-- name: Book-destination-service
-  type: org.cloudfoundry.managed-service
-  parameters:
-    config:
-      HTML5Runtime_enabled: false
-      init_data:
+      - name: Book-auth
+      - name: Book-dbbd
+
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+
+    build-parameters:
+      builder: npm-ci
+
+  # HANA database deployer
+  - name: Book-dbbd-deployer
+    type: hdb
+    path: gen/db
+
+    requires:
+      - name: Book-dbbd
+
+    parameters:
+      buildpack: nodejs_buildpack
+
+  # Upload the Fiori application to the HTML5 repository
+  - name: Book-app-content
+    type: com.sap.application.content
+    path: .
+
+    requires:
+      - name: Book-repo-host
+        parameters:
+          content-target: true
+
+    build-parameters:
+      build-result: resources
+
+      requires:
+        - name: fioriapp
+          artifacts:
+            - fioriapp.zip
+          target-path: resources/
+
+  # Create the HTML5 repository and XSUAA destinations
+  # required by the managed application router
+  - name: Book-destination-content
+    type: com.sap.application.content
+    path: .
+
+    requires:
+      - name: Book-destination-service
+        parameters:
+          content-target: true
+
+      - name: Book-repo-host
+        parameters:
+          service-key:
+            name: Book-repo-host-key
+
+      - name: Book-auth
+        parameters:
+          service-key:
+            name: Book-auth-key
+
+    parameters:
+      content:
         instance:
-          destinations:
-          - Authentication: NoAuthentication
-            Name: ui5
-            ProxyType: Internet
-            Type: HTTP
-            URL: https://ui5.sap.com
           existing_destinations_policy: update
-      version: 1.0.0
-    service: destination
-    service-name: Book-destination-service
-    service-plan: lite
+
+          destinations:
+            - Name: Book-html5-repository
+              ServiceInstanceName: Book-html5-service
+              ServiceKeyName: Book-repo-host-key
+              sap.cloud.service: book
+
+            - Name: Book-xsuaa
+              Authentication: OAuth2UserTokenExchange
+              ServiceInstanceName: Book-auth
+              ServiceKeyName: Book-auth-key
+              sap.cloud.service: book
+
+    build-parameters:
+      no-source: true
+
+  # Fiori/UI5 application
+  - name: fioriapp
+    type: html5
+    path: app/fioriapp
+
+    build-parameters:
+      build-result: dist
+      builder: custom
+
+      commands:
+        - npm install
+        - npm run build:cf
+
+      supported-platforms: []
+
+resources:
+
+  # XSUAA service
+  - name: Book-auth
+    type: org.cloudfoundry.managed-service
+
+    parameters:
+      service: xsuaa
+      service-plan: application
+      service-name: Book-auth
+      path: ./xs-security.json
+
+      config:
+        xsappname: Book-${org}-${space}
+        tenant-mode: dedicated
+
+        oauth2-configuration:
+          credential-types:
+            - binding-secret
+            - x509
+
+  # HANA HDI container
+  - name: Book-dbbd
+    type: com.sap.xs.hdi-container
+
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  # HTML5 Application Repository host
+  - name: Book-repo-host
+    type: org.cloudfoundry.managed-service
+
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+      service-name: Book-html5-service
+
+  # Destination service
+  - name: Book-destination-service
+    type: org.cloudfoundry.managed-service
+
+    parameters:
+      service: destination
+      service-plan: lite
+      service-name: Book-destination-service
+
+      config:
+        HTML5Runtime_enabled: true
+
+        init_data:
+          instance:
+            existing_destinations_policy: update
+
+            destinations:
+
+              # SAPUI5 resources
+              - Name: ui5
+                Type: HTTP
+                ProxyType: Internet
+                Authentication: NoAuthentication
+                URL: https://ui5.sap.com
+
+              # CAP backend
+              - Name: Book-srv
+                Type: HTTP
+                ProxyType: Internet
+                Authentication: NoAuthentication
+                URL: https://16c94b3etrial-dev-book-srv.cfapps.ap21.hana.ondemand.com
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+
+        version: 1.0.0
+
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
+
 build-parameters:
   before-all:
-  - builder: custom
-    commands:
-    - npm ci
-    - npx cds build --production
+    - builder: custom
+      commands:
+        - npm ci
+ 
