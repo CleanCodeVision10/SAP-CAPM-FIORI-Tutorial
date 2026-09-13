@@ -69,3 +69,53 @@ annotate service.Language with @(
     }
 );
 
+annotate service.Books with @(
+    UI.Facets : [
+        {
+            $Type : 'UI.ReferenceFacet',
+            ID : 'GeneratedFacet1',
+            Label : 'General Information',
+            Target : '@UI.FieldGroup#GeneratedGroup',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            ID : 'LanguageFacet',
+            Label : 'Available Languages',
+            Target : 'lang/@UI.LineItem',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Identification Section',
+            ID : 'IdentificationSection',
+            Target : '@UI.Identification',
+        },
+    ],
+    UI.Identification : [
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'CatalogService.applyDiscount',
+            Label : 'Apply Discount',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : lang.lang,
+            Label : 'lang',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : genre.name,
+            Label : 'name',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : title,
+            Label : 'title',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : author,
+            Label : 'author',
+        },
+    ],
+);
+

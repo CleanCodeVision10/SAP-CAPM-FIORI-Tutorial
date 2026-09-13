@@ -176,6 +176,14 @@
                       "position": {
                         "placement": "End"
                       }
+                    },
+                    "ExpensiveBooksView": {
+                      "template": "fioriapp.ext.fragment.ExpensiveBooksView",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "ProcessFlowSection"
+                      },
+                      "title": "Expensive Books View"
                     }
                   }
                 }
